@@ -1,0 +1,29 @@
+from django.db import connection
+from django.http import JsonResponse
+from django.urls import path
+from django.utils import timezone
+
+from apps.instruments.models import Instrument
+
+
+def health(request):
+    return JsonResponse([{
+        "time": timezone.localtime().strftime("%d-%m-%Y %H:%M:%S"),
+        "level": "OK",
+        "message": f"Django is running. Database: {connection.vendor}.",
+    }], safe=False)
+
+
+def universe(request):
+    rows = []
+    for stock in Instrument.objects.order_by("symbol"):
+        last = stock.prices.order_by("-date").first()
+        rows.append({
+            "symbol": stock.symbol, "isin": stock.isin, "sector": stock.sector or None,
+            "close": float(last.close) if last else None,
+            "volume": last.volume if last else None,
+        })
+    return JsonResponse(rows, safe=False)
+
+
+urlpatterns = [path("api/health/", health), path("api/universe/", universe)]

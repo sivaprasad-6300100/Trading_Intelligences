@@ -1,0 +1,3 @@
+date,symbol,isin,name,series,open,high,low,close,prev_close,volume
+2026-01-05,TESTCO,TEST00000001,Test Company (not real),EQ,100,105,99,104,100,1000
+2026-01-06,TESTCO,TEST00000001,Test Company (not real),EQ,104,101,99,100,104,1200
