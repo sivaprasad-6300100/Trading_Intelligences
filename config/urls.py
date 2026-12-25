@@ -1,3 +1,6 @@
+from apps.predictions.views import predictions
+from apps.intelligence.views import signals
+from apps.indicators.views import indicators
 from django.db import connection
 from django.http import JsonResponse
 from django.urls import path
@@ -26,4 +29,4 @@ def universe(request):
     return JsonResponse(rows, safe=False)
 
 
-urlpatterns = [path("api/health/", health), path("api/universe/", universe)]
+urlpatterns = [path("api/predictions/", predictions), path("api/signals/", signals), path("api/indicators/", indicators), path("api/health/", health), path("api/universe/", universe)]

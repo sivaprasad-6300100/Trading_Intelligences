@@ -1,5 +1,5 @@
 from django.apps import AppConfig
 
 
-class PredictionsConfig(AppConfig):
-    name = 'predictions'
+class Config(AppConfig):
+    name = "apps.predictions"

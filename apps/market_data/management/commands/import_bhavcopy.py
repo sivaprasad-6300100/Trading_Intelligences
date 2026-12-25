@@ -27,7 +27,7 @@ def parse_row(row):
     isin = row["ISIN"].strip().upper()
     symbol = row["TckrSymb"].strip().upper()
     series = row["SctySrs"].strip().upper()
-    name = row["FininstrmNm"].strip()
+    name = row["FinInstrmNm"].strip()
 
     if len(isin) != 12 or not isin.isalnum():
         raise ValueError("Invalid ISIN")
@@ -91,7 +91,7 @@ class Command(BaseCommand):
 
         required = {
             "TradDt", "Sgmt", "FinInstrmTp", "ISIN",
-            "TckrSymb", "SctySrs", "FininstrmNm",
+            "TckrSymb", "SctySrs", "FinInstrmNm",
             "OpnPric", "HghPric", "LwPric", "ClsPric",
             "PrvsClsgPric", "TtlTradgVol",
         }

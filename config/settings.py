@@ -16,6 +16,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "apps.instruments",
     "apps.market_data",
+    "apps.predictions",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",

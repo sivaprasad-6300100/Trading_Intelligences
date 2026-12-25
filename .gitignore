@@ -17,4 +17,5 @@ db.sqlite3
 .idea/
 
 # Logs
-*.log
+*.log 
+*.sqlite3 
