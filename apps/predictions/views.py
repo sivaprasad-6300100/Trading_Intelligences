@@ -1,3 +1,5 @@
+import json
+from django.conf import settings
 from django.db.models import Case, IntegerField, Value, When
 from django.http import JsonResponse
 
@@ -43,3 +45,8 @@ def predictions(request):
         result.append({"date": p.date.strftime("%d-%m-%Y"), "symbol": p.instrument.symbol,
                        "signal": p.signal, "close": float(p.close), "change": change, "result": verdict})
     return JsonResponse(result, safe=False)
+
+
+def accuracy(request):
+    path = settings.BASE_DIR / "accuracy_result.json"
+    return JsonResponse(json.loads(path.read_text()) if path.exists() else [], safe=False)
