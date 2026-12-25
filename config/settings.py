@@ -19,6 +19,7 @@ INSTALLED_APPS = [
     "apps.paper_trading",
     "apps.predictions",
     "apps.backtesting",
+    "apps.broker_integrations",
 ]
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
