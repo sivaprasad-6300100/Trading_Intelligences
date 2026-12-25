@@ -1,3 +1,4 @@
+from apps.reports.views import dashboard, history
 from apps.paper_trading.views import trades as paper_trades
 from apps.backtesting.views import backtests
 from apps.predictions.views import predictions
@@ -31,4 +32,4 @@ def universe(request):
     return JsonResponse(rows, safe=False)
 
 
-urlpatterns = [path("api/paper/", paper_trades), path("api/backtests/", backtests), path("api/predictions/", predictions), path("api/signals/", signals), path("api/indicators/", indicators), path("api/health/", health), path("api/universe/", universe)]
+urlpatterns = [path("api/dashboard/", dashboard), path("api/history/", history), path("api/paper/", paper_trades), path("api/backtests/", backtests), path("api/predictions/", predictions), path("api/signals/", signals), path("api/indicators/", indicators), path("api/health/", health), path("api/universe/", universe)]
